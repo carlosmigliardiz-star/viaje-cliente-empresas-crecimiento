@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación Modelo Empresas en Crecimiento — feedback colaborativo entre áreas</title>
+<style>
+  :root{
+    --orange:#FF5100; --orange-dark:#BF3D00; --orange-lt:#FFE0D1;
+    --dark:#1A1A1A; --gray:#535353; --gray-lt:#E8E8E8; --bg:#FAFAFA; --bi:#1E7A4C; --soporte:#1565C0;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Helvetica,Arial,sans-serif; margin:0; background:var(--bg); color:var(--dark);}
+  header{padding:30px 40px 6px;}
+  h1{font-size:26px; margin:0 0 6px; font-weight:700;}
+  .subtitle{color:var(--gray); font-size:15px; margin:0; max-width:1100px; line-height:1.4;}
+  .legend{display:flex; gap:22px; padding:14px 40px 22px; flex-wrap:wrap;}
+  .legend-item{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--gray); font-weight:600;}
+  .dot{width:13px;height:13px;border-radius:3px; flex-shrink:0;}
+  .dot.personas{background:var(--dark);}
+  .dot.producto{background:var(--orange);}
+  .dot.soporte{background:var(--soporte);}
+  .dot.bi{background:var(--bi);}
+  .grid-wrap{overflow-x:auto; padding:0 40px 10px;}
+  .grid{display:grid; grid-template-columns: 150px repeat(8, minmax(185px,1fr)); gap:7px; min-width:1760px; align-items:stretch;}
+  .stage-head{background:var(--dark); color:#fff; padding:12px 8px; border-radius:8px; text-align:center; font-size:13.5px; font-weight:700;}
+  .stage-head.final{background:var(--orange-dark); outline:3px solid var(--orange); outline-offset:2px;}
+  .stage-head .num{display:block; font-size:11px; font-weight:400; opacity:.75; margin-bottom:2px;}
+  .stage-head .owner{display:block; font-size:10.5px; font-weight:500; opacity:.85; margin-top:3px; line-height:1.3;}
+  .row-label{display:flex; align-items:center; font-size:12.5px; font-weight:700; color:var(--gray); padding:6px 4px; line-height:1.25;}
+  .cell{background:#fff; border:1px solid var(--gray-lt); border-radius:8px; padding:10px; font-size:12.5px; line-height:1.35; cursor:pointer; transition:box-shadow .15s, border-color .15s, transform .1s;}
+  .cell:hover{border-color:var(--orange); box-shadow:0 3px 8px rgba(0,0,0,.10); transform:translateY(-1px);}
+  .cell.selected{border-color:var(--orange-dark); box-shadow:0 0 0 2px var(--orange-dark) inset; background:#FFF8F5;}
+  .cell.na{color:#AAA; font-style:italic; cursor:default; background:#FAFAFA;}
+  .cell.na:hover{border-color:var(--gray-lt); box-shadow:none; transform:none;}
+  .cell.personas{border-left:5px solid var(--dark);}
+  .cell.producto{border-left:5px solid var(--orange);}
+  .cell.soporte{border-left:5px solid var(--soporte);}
+  .cell.bi{border-left:5px solid var(--bi);}
+  .cell b{display:block; font-size:12px; margin-bottom:3px;}
+  .final-note{margin:14px 40px 4px; font-size:14px; color:var(--orange-dark); font-weight:700;}
+  .detail{margin:14px 40px 50px; background:#fff; border:1px solid var(--gray-lt); border-radius:12px; padding:22px 26px; min-height:100px;}
+  .detail .tag{display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#fff; padding:3px 9px; border-radius:4px; margin-bottom:8px;}
+  .detail .tag.personas{background:var(--dark);}
+  .detail .tag.producto{background:var(--orange);}
+  .detail .tag.soporte{background:var(--soporte);}
+  .detail .tag.bi{background:var(--bi);}
+  .detail h3{margin:0 0 8px; font-size:18px; color:var(--dark);}
+  .detail p{margin:0; font-size:15px; color:var(--dark); line-height:1.55;}
+  .detail .fuente{margin-top:10px; font-size:12.5px; color:var(--gray); font-style:italic;}
+  .placeholder{color:#AAA; font-style:italic; font-size:14px;}
+  .gap-note{margin:4px 40px 0; font-size:12.5px; color:var(--orange-dark); font-weight:600;}
+  @media (max-width:800px){ .subtitle{font-size:14px;} }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Presentación Modelo Empresas en Crecimiento</h1>
+<p class="subtitle">Feedback colaborativo entre áreas — el panorama general del viaje del cliente, de la generación de demanda a la renovación, y quién es dueño de cada etapa. No es el detalle final: es la base para que cada área sume su mirada antes de avanzar. Cuatro capas: personas, proyecto de mejora a trabajar, soporte y la inteligencia de negocio detrás. Haz clic en cualquier celda para profundizar.</p>
+</header>
+
+<div class="legend">
+ <div class="legend-item"><span class="dot personas"></span>Flujo manual — con personas</div>
+ <div class="legend-item"><span class="dot producto"></span>Proyecto de mejora a trabajar — no está listo aún</div>
+ <div class="legend-item"><span class="dot soporte"></span>Soporte — personas + ANA IA</div>
+ <div class="legend-item"><span class="dot bi"></span>Inteligencia de negocio &amp; bots</div>
+</div>
+
+<div class="grid-wrap">
+<div class="grid" id="grid"></div>
+</div>
+
+<p class="gap-note">⚠ Calificación y Renovación todavía tienen dueño sin nombrar o en formación — ver el detalle de cada una.</p>
+<p class="final-note">★ Renovación es el final del viaje y el punto que más importa: ahí se ve si todo lo anterior se convirtió en retención real.</p>
+
+<div class="detail" id="detail">
+<p class="placeholder">Selecciona una etapa y una capa en el diagrama para ver el detalle…</p>
+</div>
+
+<script>
+const stages = [
+  {id:"demanda", n:"1", name:"Generación de demanda", owner:"Patricio León (MKTG Captación)"},
+  {id:"calificacion", n:"2", name:"Calificación", owner:"Equipo GDD — falta nombrar líder"},
+  {id:"venta", n:"3", name:"Venta", owner:"Patricio León · J.C. Guzmán (alto valor)"},
+  {id:"onboarding", n:"4", name:"Onboarding", owner:"Catherine Méndez"},
+  {id:"operacion", n:"5", name:"Operación de cartera", owner:"Carlos Migliardi"},
+  {id:"kam", n:"6", name:"KAM — gestión de cartera", owner:"Equipo KAM"},
+  {id:"tam", n:"7", name:"TAM — avance proactivo", owner:"Catherine Méndez"},
+  {id:"renovacion", n:"8", name:"Renovación", owner:"Equipo Renovaciones (2 personas en formación)", final:true},
+];
+const lanes = [
+  {id:"personas", label:"Personas"},
+  {id:"producto", label:"Proyecto de mejora a trabajar"},
+  {id:"soporte", label:"Soporte (Ana Rojas + ANA IA)"},
+  {id:"bi", label:"BI & Bots"},
+];
+
+const data = {
+  "demanda:personas": {title:"Patricio León — MKTG Captación", text:"Dueño de la captación: define campañas, contenido y canales para atraer al cliente nuevo — y revisa lo que el bot ya recibió.", fuente:"La Nueva Empresa — Control de Gestión, dic-2026."},
+  "demanda:producto": {title:"Agente IA capta la consulta inicial", text:"Un agente / chatbot en el sitio responde la primera consulta puntual del usuario (boleta, factura, DTE por vencer) antes de que intervenga una persona. Esto ya existe; lo que falta es cerrar el gap de intents que hoy derivan a humano.", fuente:"Línea Agentes IA / Trabajador Digital."},
+  "demanda:soporte": {na:true, title:"Soporte aún no interviene", text:"El cliente todavía no opera el sistema. El bot de esta etapa es el de generación de demanda, no ANA IA — son productos distintos."},
+  "demanda:bi": {title:"El bot clasifica la intención", text:"Se estima tamaño de empresa y complejidad del caso desde la primera interacción, para decidir más adelante si la ruta es asistida o e-commerce.", fuente:"Modelo de calificación temprana."},
+
+  "calificacion:personas": {title:"Equipo GDD revisa los leads calificados", text:"El equipo revisa los leads que el bot ya filtró y decide a cuál ejecutivo o canal los deriva. Pendiente: nombrar quién lidera este equipo de forma explícita.", fuente:"Dirección Digital."},
+  "calificacion:producto": {title:"Proyecto de mejora: motor de ruteo asistida / e-commerce", text:"Hoy la decisión de ruta es semi-manual. Falta desarrollar el motor que decida automáticamente si el lead va a venta asistida (procesos complejos) o a e-commerce (autoservicio).", fuente:"Producto — a desarrollar."},
+  "calificacion:soporte": {na:true, title:"No aplica todavía", text:"Soporte entra una vez el cliente empieza a implementar u operar el sistema, no antes del cierre."},
+  "calificacion:bi": {title:"Scoring de complejidad", text:"Número de procesos del negocio, rubro y tamaño alimentan el corte entre «cliente de 2+ procesos complejos» y «producto simple».", fuente:"ICP Alta Velocidad, nov-2026."},
+
+  "venta:personas": {title:"Venta estándar y alto valor — Patricio León / J.C. Guzmán", text:"Venta estándar (planes y precios fijos por rubro, cotización sin armar a mano) liderada por Patricio León; venta alto valor (ciclo consultivo, venta por proceso de valor) liderada por Juan Carlos Guzmán. Budget 2027: 1.700 clientes nuevos/año, ticket 4 UF.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026; cierre de budget 2027 (15-dic-2026)."},
+  "venta:producto": {title:"Proyecto de mejora: venta no asistida (e-commerce)", text:"Autoservicio para el cliente de producto simple — hoy no existe como flujo propio; es uno de los desarrollos pendientes de Ingeniería.", fuente:"Producto — a desarrollar."},
+  "venta:soporte": {na:true, title:"No aplica", text:"El cierre lo maneja venta, no Soporte."},
+  "venta:bi": {title:"Cotización asistida por CRM / pricing dinámico", text:"En la ruta asistida, el CRM arma la cotización ajustada al rubro. En e-commerce, un motor de pricing la armaría solo — este segundo motor todavía no existe.", fuente:"Minuta Empresas en Crecimiento, 04-dic-2026."},
+
+  "onboarding:personas": {title:"Catherine Méndez — Implementación, TAM y Academia", text:"Dueña de que el cliente llegue a «operando» dentro de 4 semanas: equipo de implementación (16 personas), certificado previo como condición de inicio.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026."},
+  "onboarding:producto": {title:"Proyecto de mejora: facturación inteligente (Smart)", text:"Producto y Agentes IA (compartido Patricio/Carlos, 5% de los ingresos): facturación inteligente y rápida, con MCP — modelo tipo Holded, para el cliente que entró por e-commerce. Esto es ingeniería por construir, no algo ya disponible.", fuente:"Producto y Agentes IA · compartido — La Nueva Empresa, dic-2026."},
+  "onboarding:soporte": {title:"ANA IA entra desde el primer día", text:"Dudas operativas de uso del sistema se resuelven por ANA IA, el chat de soporte dentro del propio ERP, disponible 24/7 desde que el cliente empieza a implementar. Lo que ANA IA no resuelve escala a Ana Rojas (Soporte) — personas y ANA IA trabajando juntas desde el día uno.", fuente:"Propuesta Cartera Digital; línea Agentes IA / Trabajador Digital."},
+  "onboarding:bi": {title:"IA en la carga de datos", text:"La IA ayuda a cargar e importar datos para acortar el tiempo a operar: meta de 68 a 45 días a marzo, 4 semanas en el segundo semestre.", fuente:"Diagnóstico 0–5 UF, Patricio León, dic-2026."},
+
+  "operacion:personas": {title:"Carlos Migliardi — un solo modelo de operación", text:"Checkpoint «cliente operando»: desde aquí, implementación, soporte, KAM y renovación corren bajo un mismo modelo de operación, con Catherine Méndez, el equipo KAM y Ana Rojas reportando a Carlos Migliardi.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026."},
+  "operacion:producto": {title:"Proyecto de mejora continua de producto", text:"Priorización de nuevos módulos y mejoras según uso real y brechas de cross-sell detectadas en la cartera (p. ej. Firma Digital, Automatización, Conciliación bancaria) — trabajo permanente, nunca «terminado».", fuente:"Informe de Cartera & Buyer Personas, nov-2026."},
+  "operacion:soporte": {title:"Ana Rojas + ANA IA, el día a día", text:"ANA IA resuelve consultas rutinarias de uso dentro del ERP — meta 90% de las consultas atendidas por IA, hoy ~25-30%. Ana Rojas (Soporte, CSAT de cartera) se concentra en el resto: los casos que de verdad requieren a una persona.", fuente:"Plan NDR 89, sep-2026 — gap de ANA IA (25%→90%) como oportunidad de IA #1; La Nueva Empresa, dic-2026."},
+  "operacion:bi": {title:"Semáforo de señales de valor", text:"Modelo de señales de uso del ERP (login, emisión de documentos, facturación, tickets) clasifica a cada cliente en rojo/amarillo/verde. 86,8% de los clientes que se fueron venía en semáforo rojo — la fuga se ve venir.", fuente:"Informe de Cartera & Buyer Personas, nov-2026."},
+
+  "kam:personas": {title:"Equipo KAM — dueño de la cartera", text:"Bajo Carlos Migliardi: el KAM es responsable de la salud de cuenta y el NDR de la cartera — gestión continua, no solo reacción a una alerta puntual.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026."},
+  "kam:producto": {title:"Proyecto de mejora: scoring accionable por cliente", text:"Panel de contribución de atributos por cliente (APPIA) para que el KAM sepa, cliente por cliente, cuál señal realmente pesa — reemplaza la lógica de «revisa siempre estas 4 métricas» por el ranking real del modelo.", fuente:"Plantilla de correo — selección de señal por prioridad real del modelo, v2."},
+  "kam:soporte": {na:true, title:"No aplica directamente", text:"El KAM se apoya en lo que Soporte y ANA IA detectan, pero la gestión de cartera es responsabilidad del KAM, no de Soporte."},
+  "kam:bi": {title:"Predictor de Fuga IA — scoring semanal", text:"Proyecto con equipo externo, en marcha: scoring de riesgo por cuenta para que los 5 KAM actúen antes del aviso de cancelación, no después. Sin fecha comprometida aún — depende de sponsorship de Ingeniería que hoy no está confirmado.", fuente:"Plan NDR 89, sep-2026."},
+
+  "tam:personas": {title:"Catherine Méndez — TAM y Academia", text:"TAM confirma que el cliente llega a «operando» dentro de las 4 semanas y sigue el uso real del sistema junto con Academia — distinto del KAM, que mira salud de cuenta y NDR.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026."},
+  "tam:producto": {title:"Proyecto de mejora: Academia activada por etapa", text:"Automatizar las invitaciones a Academia según la etapa del ciclo de vida del cliente, no solo al cierre de la venta — hoy la liberación de cápsulas es más manual de lo que debería.", fuente:"Propuesta Cartera Digital; Plan de capacitación 2027."},
+  "tam:soporte": {title:"Los tickets de Soporte alimentan a TAM", text:"Un cliente que abre muchos tickets o que ANA IA deriva seguido a una persona es una señal que TAM y Academia deben ver, no solo Soporte.", fuente:"Modelo de gestión predictiva de churn con señales de uso (incluye tickets)."},
+  "tam:bi": {title:"Señales de adopción, no solo de riesgo", text:"A diferencia del KAM (que mira riesgo de fuga), TAM mira señales de adopción: uso de módulos, certificaciones Academia, consultas resueltas.", fuente:"Plan de capacitación 2027."},
+
+  "renovacion:personas": {title:"Piloto de dos precios, con grupo de control", text:"No se amarra al cliente a un año: piloto de dos precios con grupo de control en el primer trimestre. Regla de salida: fuga a 90 días bajo 12%. El KAM interviene si el Predictor de Fuga marca riesgo alto.", fuente:"Cierre de budget 2027, 15-dic-2026."},
+  "renovacion:producto": {title:"Proyecto de mejora: Equipo Renovaciones — cobranza automatizada", text:"Cobro y renovación 100% automáticos, a cargo del equipo de Renovaciones. Advertencia real, no un detalle menor: hoy son 2 personas en curso de contratación — es una dependencia marcada explícitamente en el Control de Gestión, no un equipo ya instalado.", fuente:"La Nueva Empresa, Control de Gestión, dic-2026 — dependencia de Renovaciones señalada como riesgo."},
+  "renovacion:soporte": {title:"Soporte avisa antes de que el cobro corra solo", text:"Si Ana Rojas (Soporte) o ANA IA detectan fricción antes del vencimiento — tickets sin resolver, caída de uso — avisan al KAM para intervenir antes de dejar que la renovación automática corra sin más.", fuente:"Modelo de señales de uso del ERP."},
+  "renovacion:bi": {title:"Alerta de riesgo antes del vencimiento", text:"Si el modelo marca riesgo alto antes de la fecha de renovación, se dispara una alerta al KAM en vez de dejar que el cobro automático corra solo. Meta NDR: 89%.", fuente:"Cierre de budget 2027, 15-dic-2026; Predictor de Fuga IA."},
+};
+
+const tagLabel = {personas:"Personas", producto:"Proyecto de mejora a trabajar", soporte:"Soporte", bi:"BI & Bots"};
+
+const grid = document.getElementById("grid");
+let html = `<div></div>`;
+stages.forEach(s => {
+  html += `<div class="stage-head${s.final ? " final" : ""}"><span class="num">Etapa ${s.n}</span>${s.name}<span class="owner">Dueño: ${s.owner}</span></div>`;
+});
+lanes.forEach(l => {
+  html += `<div class="row-label">${l.label}</div>`;
+  stages.forEach(s => {
+    const d = data[s.id+":"+l.id];
+    const naClass = d.na ? " na" : "";
+    html += `<div class="cell ${l.id}${naClass}" data-key="${s.id}:${l.id}" onclick="selectCell(this)"><b>${d.title}</b>${d.text.slice(0,70)}…</div>`;
+  });
+});
+grid.innerHTML = html;
+
+function selectCell(el){
+  document.querySelectorAll(".cell.selected").forEach(c => c.classList.remove("selected"));
+  el.classList.add("selected");
+  const key = el.getAttribute("data-key");
+  const lane = key.split(":")[1];
+  const d = data[key];
+  document.getElementById("detail").innerHTML =
+    `<span class="tag ${lane}">${tagLabel[lane]}</span>` +
+    `<h3>${d.title}</h3><p>${d.text}</p>` +
+    (d.fuente ? `<p class="fuente">Fuente: ${d.fuente}</p>` : "");
+}
+</script>
+
+</body>
+</html>
